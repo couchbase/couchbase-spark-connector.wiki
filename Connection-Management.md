@@ -1,9 +1,9 @@
-# Introduction
+## Introduction
 Before you can work with Couchbase you need to provide the appropriate credentials as configuration params. Since spark needs to fan out the configuration to all the workers, the only sane way to handle configuration is to add them to the `SparkConf`.
 
 In the background the configuration is passed over to the executors and the couchbase connections are lazily created when they are needed.
 
-# Default Settings
+## Default Settings
 If you do not provide any settings, the following params will be applied:
 
 - **nodes:** `127.0.0.1`
@@ -20,7 +20,7 @@ val conf = new SparkConf().setMaster("local[*]").setAppName("myapp")
 val sc = new SparkContext(conf)
 ```
 
-# Connecting To One Bucket
+## Connecting To One Bucket
 In general you only want to connect to one bucket and provide a number of bootstrap nodes for the cluster. The proper way to configure this is:
 
 ```scala
@@ -37,7 +37,7 @@ This will use `192.168.56.101` and `192.168.56.102` to bootstrap the Couchbase c
 
 All bucket-scoped methods take a `bucketName`, but you can leave it out (or set it to `null`) if only one bucket is configured. The client will pick it up.
 
-# Connecting To Multiple Buckets
+## Connecting To Multiple Buckets
 Since the Couchbase SDK supports multiple buckets, it is also possible to configure more than one. You just pass in more `com.couchbase.bucket.<bucket>` setting:
 
 ```scala
