@@ -8,8 +8,8 @@ You need to make sure to deploy it as a **fat jar** so that all couchbase depend
 
 If you have no clue how to create a spark project and bundle it with a fat jar, read on.
 
-# Getting Started with SBT
+## Getting Started with SBT
 
-# Getting Started with Gradle
+## Getting Started with Gradle
 
-# Getting Started with Maven
+## Getting Started with Maven
