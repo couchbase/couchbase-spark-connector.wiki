@@ -36,3 +36,23 @@ Count some stuff on beers in beer-sample and store the results.
       .put("longestDesc", JsonObject.create().put("count", longestDesc._1).put("doc", longestDesc._2))
     ))
 ```
+
+some fun with raw json and SQL (not N1QL):
+
+```scala
+ val sc = new SparkContext(conf)
+ 
+    val sqlContext = new SQLContext(sc)
+ 
+    val beers = sqlContext.jsonRDD(sc
+      .couchbaseView(ViewQuery.from("all", "all"))
+      .map(row => row.id)
+      .couchbaseGet[RawJsonDocument]
+      .map(doc => doc.content()))
+ 
+    beers.printSchema()
+ 
+    beers.registerTempTable("beers")
+ 
+    val strongBeers = sqlContext.sql("SELECT name, abv FROM beers WHERE abv > 5.0 ORDER BY abv DESC LIMIT 10")
+```
