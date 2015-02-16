@@ -54,4 +54,20 @@ val data = sc
 ```
 
 ## Reading Data Through Views
-In addition, you can run any `ViewQuery` you like on the bucket 
+In addition, you can run any `ViewQuery` you like on the bucket:
+
+```scala
+val rows = sc
+  .couchbaseView(query = ViewQuery.from("user", "all").limit(100).descending())
+  .collect()
+```
+
+If you want to fetch every document for the row (if you don't have `reduce` enabled) you can simply do it like this:
+
+```scala
+val docs = sc
+  .couchbaseView(query = ViewQuery.from("user", "all").limit(100).descending().reduce(false))
+  .map(_.id)
+  .couchbaseGet[JsonDocument]()
+  .collect()
+```
