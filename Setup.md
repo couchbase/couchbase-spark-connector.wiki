@@ -1,3 +1,5 @@
+** For now we did not publish artifacts. Please build it from source! **
+
 The first thing you need to do is get the `couchbase-spark-connector` as a dependency in your project. If you already know everything about spark, here is the maven coordinate:
 
 * **groupId**: `com.couchbase.client`
