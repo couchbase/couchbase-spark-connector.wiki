@@ -37,4 +37,21 @@ val data = sc
   .collect()
 ```
 
-## Reading Data through Views
+This will only work if you have one `bucket` configured. If there are more you need to explicitly provide the bucket name:
+
+```scala
+val data = sc
+  .couchbaseGet("bucket", Seq("id1", "id2", "id3"))
+  .collect()
+```
+
+In addition, you can provide a `parallelism` (which defaults to the spark `defaultParallelism`):
+
+```scala
+val data = sc
+  .couchbaseGet(ids = Seq("id1", "id2", "id3"), numSlices = 512)
+  .collect()
+```
+
+## Reading Data Through Views
+In addition, you can run any `ViewQuery` you like on the bucket 
