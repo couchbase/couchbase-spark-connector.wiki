@@ -60,3 +60,17 @@ java.lang.IllegalStateException: The bucket name can only be inferred if there i
 	at com.couchbase.spark.RDDFunctions$$anonfun$couchbaseGet$1.apply(RDDFunctions.scala:47)
 	at org.apache.spark.rdd.RDD$$anonfun$14.apply(RDD.scala:618)
 ```
+
+## Direct Access
+You can also directly access the underlying cluster and bucket if you want to:
+
+```scala
+// Couchbase config based on the spark config
+val cfg = CouchbaseConfig(conf)
+
+// Get access to the lazily created cluster object
+val cluster = CouchbaseConnection().cluster(cfg)
+
+// Get access to one of the buckets on the config
+val bucket = CouchbaseConnection().bucket("beer-sample", cfg)
+```
