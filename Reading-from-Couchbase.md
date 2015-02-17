@@ -90,8 +90,19 @@ Make sure to run the `cbq-engine` for the developer previews and then you can us
 
 ```scala
 val docs = sc
-  .couchbaseQuery(query = Query.simple("select count(*) as cnt FROM `beer-sample`")
+  .couchbaseQuery(query = Query.simple("select count(*) as cnt FROM `beer-sample`"))
   .map(row => row.value.getInt("cnt"))
   .foreach(println)
 ```
 
+You can also use the DSL and even pass in arguments:
+
+```scala
+val query = Select.select("count(*) as cnt").from("`beer-sample`")
+val params = QueryParams.build().consistency(ScanConsistency.NOT_BOUNDED)
+
+val docs = sc
+  .couchbaseQuery(query = Query.simple(query, params))
+  .map(row => row.value.getInt("cnt"))
+  .foreach(println)
+```
