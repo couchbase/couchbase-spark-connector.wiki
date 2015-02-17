@@ -17,7 +17,50 @@ val sqlContext = new SQLContext(sc)
 ```
 
 ## Generating a SchemaRDD from JSON
+If you are querying a view or just loading a bunch of JSON documents and you want to query them, the recommended way is to load them as `RawJsonDocument`s and then pass the raw JSON to the SQL context to generate a schema automatically.
 
+Spark is great at inferring a schema from a diverse set of JSON documents, so we can just let it do its magic. The following example queries a view and loads the full content as raw json:
+
+```scala
+val rawBeerDocs = sc.couchbaseView("beer-sample", ViewQuery.from("all", "all"))
+  .map(_.id)
+  .couchbaseGet[RawJsonDocument]()
+  .map(_.content())
+```
+
+Now we can create a schema RDD and register it as a logical table:
+
+```scala
+val parsedDocs = sqlContext.jsonRDD(rawBeerDocs)
+
+parsedDocs.registerTempTable("beers")
+```
+
+You can print out the inferred schema with the `printSchema()` command:
+
+```
+root
+ |-- abv: double (nullable = true)
+ |-- brewery_id: string (nullable = true)
+ |-- category: string (nullable = true)
+ |-- description: string (nullable = true)
+ |-- ibu: double (nullable = true)
+ |-- name: string (nullable = true)
+ |-- srm: double (nullable = true)
+ |-- style: string (nullable = true)
+ |-- type: string (nullable = true)
+ |-- upc: integer (nullable = true)
+ |-- updated: string (nullable = true)
+```
+
+You're all set! Now you can run arbitrary Spark SQL statements over your datasets:
+
+```scala
+val strongBeers = sqlContext
+  .sql("SELECT name, abv FROM beers WHERE abv > 5.0 ORDER BY abv DESC LIMIT 10")
+  .collect()
+  .foreach(println)
+```
 
 ## Generating a SchemaRDD from Case Classes
 If you are working with N1QL there is a high chance you know the type of format already that you want to expose. Once you've loaded your data you can map it onto a case class which can then be used as a schema.
