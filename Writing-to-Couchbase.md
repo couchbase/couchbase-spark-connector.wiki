@@ -23,7 +23,9 @@ If you don't need super tight control of how the documents are created (for exam
 If a `PairRDD` is used and you call `toCouchbaseDocument` on it, a converter will try to find the proper document format to convert it to based on the pair value. Currently, the mapping is as follows:
 
 - `JsonObject` -> `JsonDocument`
+- `Map[String, _]` -> `JsonDocument`
 - `JsonArray` -> `JsonArrayDocument`
+- `Seq[_]` -> `JsonArrayDocument`
 
 Here is an example:
 
@@ -39,3 +41,25 @@ val data = sc
 
 The only drawback to this approach is that you can only have one document type instead of many more because `Document[_]` is not serializable (only certain subclasses are, like `JsonDocument` but not `BinaryDocument` for example).
 
+You can also store maps and sequences the same way. Currently you can not store nested data with scala collections because the java-client converter has no clue on how to convert them. So you either need to convert them to java maps and lists on your own or you wait until we come up with something more elegant ;)
+
+```scala
+val doc1 = ("doc1", Map("key" -> "value"))
+val doc2 = ("doc2", Map("a" -> 1, "b" -> true))
+
+val data = sc
+  .parallelize(Seq(doc1, doc2))
+  .toCouchbaseDocument[JsonDocument]
+  .saveToCouchbase()
+```
+
+```scala
+val doc1 = ("doc1", Seq("foo", "bar", "baz"))
+val doc2 = ("doc2", Seq(1, 2, 3))
+
+val data = sc
+  .parallelize(Seq(doc1, doc2))
+  .toCouchbaseDocument[JsonArrayDocument]
+  .saveToCouchbase()
+
+```
