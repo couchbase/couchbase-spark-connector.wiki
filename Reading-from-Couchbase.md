@@ -1,11 +1,9 @@
 I'm pretty sure you want to read data from Couchbase, right? The following methods are currently supported:
 
 - Reading documents through `get`
-- Reading rows through `views`
+- Reading rows through `views` and `spatial views`
+- Reading rows through `N1QL`
 
-We are working on adding support for:
-
-- Reading data through `N1QL`
 
 ## Importing the Context
 In order to get access to all those methods you need to have the context methods imported:
@@ -80,3 +78,20 @@ val docs = sc
   .couchbaseGet[JsonDocument]()
   .collect()
 ```
+
+## Reading through N1QL
+If you are using a developer preview of N1QL, you manually need to enable it through a system property:
+
+```scala
+System.setProperty("com.couchbase.queryEnabled", "true")
+```
+
+Make sure to run the `cbq-engine` for the developer previews and then you can use it. Here is a count of all docs in the `beer-sample` bucket (with a primary index created before):
+
+```scala
+val docs = sc
+  .couchbaseQuery(query = Query.simple("select count(*) as cnt FROM `beer-sample`")
+    .map(row => row.value.getInt("cnt"))
+    foreach(println)
+```
+
