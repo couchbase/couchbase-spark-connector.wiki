@@ -91,7 +91,7 @@ Make sure to run the `cbq-engine` for the developer previews and then you can us
 ```scala
 val docs = sc
   .couchbaseQuery(query = Query.simple("select count(*) as cnt FROM `beer-sample`")
-    .map(row => row.value.getInt("cnt"))
-    foreach(println)
+  .map(row => row.value.getInt("cnt"))
+  .foreach(println)
 ```
 
