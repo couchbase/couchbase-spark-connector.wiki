@@ -6,7 +6,6 @@ I'm pretty sure you want to read data from Couchbase, right? The following metho
 We are working on adding support for:
 
 - Reading data through `N1QL`
-- Reading rows through `spatial views`
 
 ## Importing the Context
 In order to get access to all those methods you need to have the context methods imported:
@@ -67,6 +66,16 @@ If you want to fetch every document for the row (if you don't have `reduce` enab
 ```scala
 val docs = sc
   .couchbaseView(query = ViewQuery.from("user", "all").limit(100).descending().reduce(false))
+  .map(_.id)
+  .couchbaseGet[JsonDocument]()
+  .collect()
+```
+
+The same functionality is available for spatial views, make sure to pass in the `SpatialViewQuery` and set the ranges as needed:
+
+```scala
+val docs = sc
+  .couchbaseSpatialView(query = SpatialViewQuery.from("user", "all"))
   .map(_.id)
   .couchbaseGet[JsonDocument]()
   .collect()
