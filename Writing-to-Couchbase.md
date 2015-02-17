@@ -18,3 +18,24 @@ val data = sc
 This method is using the underlying `upsert` method of the SDK. As with reading, you can omit the bucket name on the `saveToCouchbase` method if only one bucket is configured.
 
 ## Store Pairs
+If you don't need super tight control of how the documents are created (for example if you want to specify an expiration time), you can use the higher level converters that are provided out of the box. We want to make this more extendible in the future as well.
+
+If a `PairRDD` is used and you call `toCouchbaseDocument` on it, a converter will try to find the proper document format to convert it to based on the pair value. Currently, the mapping is as follows:
+
+- `JsonObject` -> `JsonDocument`
+- `JsonArray` -> `JsonArrayDocument`
+
+Here is an example:
+
+```scala
+val doc1 = ("doc1", JsonObject.create().put("some", "content"))
+val doc2 = ("doc2", JsonObject.create().put("more", "content!"))
+
+val data = sc
+  .parallelize(Seq(doc1, doc2))
+  .toCouchbaseDocument[JsonDocument]
+  .saveToCouchbase()
+```
+
+The only drawback to this approach is that you can only have one document type instead of many more because `Document[_]` is not serializable (only certain subclasses are, like `JsonDocument` but not `BinaryDocument` for example).
+
