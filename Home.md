@@ -6,4 +6,8 @@ Welcome to the temporary documentation until we have something proper set up. Si
 4. [[Writing to Couchbase]]
 5. [[Spark SQL]]
 
+Advanced Topics:
+
+1. [[Contributing/Building]]
+
 Please file bugs at our [JIRA](http://issues.couchbase.com/browse/SPARKC)
