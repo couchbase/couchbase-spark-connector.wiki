@@ -4,7 +4,7 @@ The first thing you need to do is get the `couchbase-spark-connector` as a depen
 
 * **groupId**: `com.couchbase.client`
 * **artifactId**: `spark-connector`
-* **version**: `0.1.0-SNAPSHOT`
+* **version**: `1.0.0-SNAPSHOT`
 
 You need to make sure to deploy it as a **fat jar** so that all couchbase dependencies are included on the executors classpath. You can also put the dependencies manually on the executors classpath, but this is not recommended and error prone.
 
