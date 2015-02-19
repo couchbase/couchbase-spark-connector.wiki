@@ -12,6 +12,10 @@ $ sbt publish-m2
 [info] 	published couchbase-spark-connector_2.10 to ~/.m2/repository/com/couchbase/client/couchbase-spark-connector_2.10/1.0.0-SNAPSHOT/couchbase-spark-connector_2.10-1.0.0-SNAPSHOT-sources.jar
 [info] 	published couchbase-spark-connector_2.10 to ~/.m2/repository/com/couchbase/client/couchbase-spark-connector_2.10/1.0.0-SNAPSHOT/couchbase-spark-connector_2.10-1.0.0-SNAPSHOT-javadoc.jar
 ```
+## Building A Fat JAR
+You can also build an assembly that contains all dependencies. That way you can put it on every node in the spark cluster and don't worry about missing dependencies on the classpath.
+
+Just run `sbt assembly` and it will put it in the target folder like `/couchbase-spark-connector/target/scala-2.10/spark-connector-assembly-1.0.0-SNAPSHOT.jar`. This one has several megabytes since it includes all dependencies (but not spark itself).
 
 ## Contributing
 For now please just submit a pull request to the repository here. There is a good chance that we'll move it to [gerrit](http://review.couchbase.org) once it hit a GA release.
