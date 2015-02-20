@@ -5,6 +5,7 @@ Welcome to the temporary documentation until we have something proper set up. Si
 3. [[Reading from Couchbase]]
 4. [[Writing to Couchbase]]
 5. [[Spark SQL]]
+6. [[Spark Streaming]]
 
 Advanced Topics:
 
