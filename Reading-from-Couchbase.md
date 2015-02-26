@@ -55,7 +55,7 @@ In addition, you can run any `ViewQuery` you like on the bucket:
 
 ```scala
 val rows = sc
-  .couchbaseView(query = ViewQuery.from("user", "all").limit(100).descending())
+  .couchbaseView(ViewQuery.from("user", "all").limit(100).descending())
   .collect()
 ```
 
@@ -63,7 +63,7 @@ If you want to fetch every document for the row (if you don't have `reduce` enab
 
 ```scala
 val docs = sc
-  .couchbaseView(query = ViewQuery.from("user", "all").limit(100).descending().reduce(false))
+  .couchbaseView(ViewQuery.from("user", "all").limit(100).descending().reduce(false))
   .map(_.id)
   .couchbaseGet[JsonDocument]()
   .collect()
@@ -73,7 +73,7 @@ The same functionality is available for spatial views, make sure to pass in the 
 
 ```scala
 val docs = sc
-  .couchbaseSpatialView(query = SpatialViewQuery.from("user", "all"))
+  .couchbaseSpatialView(SpatialViewQuery.from("user", "all"))
   .map(_.id)
   .couchbaseGet[JsonDocument]()
   .collect()
@@ -90,7 +90,7 @@ Make sure to run the `cbq-engine` for the developer previews and then you can us
 
 ```scala
 val docs = sc
-  .couchbaseQuery(query = Query.simple("select count(*) as cnt FROM `beer-sample`"))
+  .couchbaseQuery(Query.simple("select count(*) as cnt FROM `beer-sample`"))
   .map(row => row.value.getInt("cnt"))
   .foreach(println)
 ```
@@ -102,7 +102,7 @@ val query = Select.select("count(*) as cnt").from("`beer-sample`")
 val params = QueryParams.build().consistency(ScanConsistency.NOT_BOUNDED)
 
 val docs = sc
-  .couchbaseQuery(query = Query.simple(query, params))
+  .couchbaseQuery(Query.simple(query, params))
   .map(row => row.value.getInt("cnt"))
   .foreach(println)
 ```
