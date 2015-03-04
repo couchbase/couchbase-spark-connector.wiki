@@ -7,6 +7,9 @@ Welcome to the temporary documentation until we have something proper set up. Si
 5. [[Spark SQL]]
 6. [[Spark Streaming]]
 
+Examples
+
+1. [Sample Repository](https://github.com/couchbaselabs/couchbase-spark-examples)
 Advanced Topics:
 
 1. [[Contributing/Building]]
