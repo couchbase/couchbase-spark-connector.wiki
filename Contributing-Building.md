@@ -12,6 +12,9 @@ $ sbt publish-m2
 [info] 	published couchbase-spark-connector_2.10 to ~/.m2/repository/com/couchbase/client/couchbase-spark-connector_2.10/1.0.0-SNAPSHOT/couchbase-spark-connector_2.10-1.0.0-SNAPSHOT-sources.jar
 [info] 	published couchbase-spark-connector_2.10 to ~/.m2/repository/com/couchbase/client/couchbase-spark-connector_2.10/1.0.0-SNAPSHOT/couchbase-spark-connector_2.10-1.0.0-SNAPSHOT-javadoc.jar
 ```
+
+If you want to cross compile for 2.10 and 2.11 use `sbt +publish-m2`
+
 ## Building A Fat JAR
 You can also build an assembly that contains all dependencies. That way you can put it on every node in the spark cluster and don't worry about missing dependencies on the classpath.
 
