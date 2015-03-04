@@ -69,7 +69,7 @@ The following example loads the `name` and `abv` from all beers and then exposes
 
 ```scala
 val beers = sc
-  .couchbaseQuery(query = Query.simple("SELECT * FROM `beer-sample` WHERE type = \"beer\""))
+  .couchbaseQuery(Query.simple("SELECT * FROM `beer-sample` WHERE type = \"beer\""))
   .map(row => row.value.getObject("beer-sample"))
   .map(value => Beer(value.getString("name"), value.getDouble("abv")))
 ```
