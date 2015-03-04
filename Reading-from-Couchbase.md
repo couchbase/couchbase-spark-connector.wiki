@@ -30,7 +30,7 @@ You can also access the `couchbaseGet` directly from the context:
 
 ```scala
 val data = sc
-  .couchbaseGet(ids = Seq("id1", "id2", "id3"))
+  .couchbaseGet(Seq("id1", "id2", "id3"))
   .collect()
 ```
 
@@ -46,7 +46,7 @@ In addition, you can provide a `parallelism` (which defaults to the spark `defau
 
 ```scala
 val data = sc
-  .couchbaseGet(ids = Seq("id1", "id2", "id3"), numSlices = 512)
+  .couchbaseGet(Seq("id1", "id2", "id3"), numSlices = 512)
   .collect()
 ```
 
