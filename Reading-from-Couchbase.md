@@ -80,13 +80,15 @@ val docs = sc
 ```
 
 ## Reading through N1QL
-If you are using a developer preview of N1QL, you manually need to enable it through a system property:
+If you are using a developer preview of N1QL, you manually need to enable it through a system property. If you are using 4.0 DP or later, this is not needed.:
 
 ```scala
 System.setProperty("com.couchbase.queryEnabled", "true")
 ```
 
 Make sure to run the `cbq-engine` for the developer previews and then you can use it. Here is a count of all docs in the `beer-sample` bucket (with a primary index created before):
+
+If you run 4.0 DP or later, make sure to create the primary index first.
 
 ```scala
 val docs = sc
