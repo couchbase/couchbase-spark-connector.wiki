@@ -1,3 +1,7 @@
+***
+This section is incomplete, since dp2 we can also create streams
+***
+
 We are working on a streaming source and better auto mapping, but you can very easily feed documents out of a `Dstream` into couchbase.
 
 ## Writing DStreams into Couchbase
