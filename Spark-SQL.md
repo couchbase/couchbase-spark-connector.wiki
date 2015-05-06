@@ -1,3 +1,10 @@
+
+***
+This section is outdated and will be updated. It works, but we now have support for Data Frames too in dp2!
+***
+
+
+
 We do not provide very tight integration with N1QL and Spark SQL right now, but you can use both together very easily right now. In the future we might be able to put the N1QL dialect right into Spark SQL for even tighter control on what gets loaded on the server side.
 
 For now let's look at two easy integrations:
