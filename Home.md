@@ -9,7 +9,7 @@ Welcome to the temporary documentation until we have something proper set up. Si
 
 Examples
 
-1. [Sample Repository](https://github.com/couchbaselabs/couchbase-spark-examples)
+1. [Sample Repository](https://github.com/couchbaselabs/couchbase-spark-samples)
 
 Advanced Topics:
 
