@@ -2,10 +2,10 @@ The first thing you need to do is get the `spark-connector` as a dependency in y
 
 * **groupId**: `com.couchbase.client`
 * **artifactId**: `spark-connector`
-* **version**: `1.0.0-dp`
+* **version**: `1.0.0-dp2`
 
 ```scala
-libraryDependencies += "com.couchbase.client" %% "spark-connector" % "1.0.0-dp"
+libraryDependencies += "com.couchbase.client" %% "spark-connector" % "1.0.0-dp2"
 
 resolvers += "Couchbase Repository" at "http://files.couchbase.com/maven2/"
 ```
