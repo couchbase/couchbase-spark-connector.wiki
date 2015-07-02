@@ -1,3 +1,10 @@
+Docs have moved!
+================
+
+Go here for the official docs now: http://docs.couchbase.com/connectors/spark-1.0/spark-intro.html
+
+Old stuff
+=========
 Welcome to the temporary documentation until we have something proper set up. Since development is greatly accelerating, things might be out of date. You might want to read it in this order:
 
 1. [[Setup]]
