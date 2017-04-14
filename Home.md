@@ -1,7 +1,7 @@
 Docs have moved!
 ================
 
-Go here for the official docs now: http://developer.couchbase.com/documentation/server/4.0/connectors/spark-1.0/spark-intro.html
+Go here for the official docs now: https://developer.couchbase.com/documentation/server/current/connectors/spark-2.1/spark-intro.html
 
 Old stuff
 =========
